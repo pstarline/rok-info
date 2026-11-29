@@ -41,7 +41,7 @@ def load_posts():
     return sorted(posts, key=lambda p: p['date'], reverse=True)
 
 CSS = '''
-/* ROKADVISER: 운행일지(driving log) concept. One bold element: the yellow road centre-line that runs through the post log. */
+/* ROKADVISER: service-journey guide. Home is organised by the stages of military service, in order. */
 :root{--paper:#eef0ea;--paper2:#e3e7dd;--ink:#1e241c;--olive:#4a5a36;--olive-ink:#ffffff;--road:#f2c230;--mute:#5f685a;--line:#cdd3c6;
 --d:"Do Hyeon","Apple SD Gothic Neo",sans-serif;--f:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 @media (prefers-color-scheme:dark){:root{--paper:#151913;--paper2:#1d2219;--ink:#e6eae0;--olive:#9db07e;--olive-ink:#151913;--road:#f2c230;--mute:#9aa392;--line:#2f362a;color-scheme:dark}}
@@ -50,45 +50,55 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.8 var(--f);word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}
 img{max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--road);outline-offset:3px}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 .wrap{max-width:820px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 /* header */
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
 .logo{text-decoration:none;font:400 26px/1 var(--d);letter-spacing:.02em}
-nav{display:flex;gap:20px;white-space:nowrap}
-nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mute)}
-nav a:hover{color:var(--ink)}
+header.top nav{display:flex;gap:20px;white-space:nowrap}
+header.top nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mute)}
+header.top nav a:hover{color:var(--ink)}
 /* hero */
 .hero{padding-block:56px 40px}
 .hero h1{font:400 clamp(38px,8.4vw,74px)/1.1 var(--d);margin:0 0 22px;letter-spacing:-.01em}
 .hero p{margin:0;max-width:34em;color:var(--mute);font-size:18px}
 .hero .who{margin-top:18px;font-size:15px;color:var(--ink)}
 .hero .who b{font-weight:600}
-/* log */
-.log-h{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
-.log-h h2{font:400 28px/1.2 var(--d);margin:0}
-.log-h span{color:var(--mute);font-size:15px}
-.log{list-style:none;margin:8px 0 64px;padding:0;position:relative}
-.log::before{content:"";position:absolute;top:0;bottom:0;left:92px;width:4px;background:repeating-linear-gradient(to bottom,var(--road) 0 18px,transparent 18px 32px)}
-.log li{position:relative;display:grid;grid-template-columns:72px 40px 1fr;align-items:start;padding-block:22px}
-.log li+li{border-top:1px solid var(--line)}
-.log time{font:400 26px/1 var(--d);text-align:right;padding-top:4px}
-.log time small{display:block;font:500 12px/1.4 var(--f);color:var(--mute);margin-top:6px}
-.log .dot{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--olive);margin:8px 0 0 15px;position:relative;z-index:1}
+/* stages: the service journey, in order */
+.stages{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);column-gap:16px;border-top:2px solid var(--ink)}
+@media (max-width:820px){.stages{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.stages{grid-template-columns:1fr}}
+.stages li{border-bottom:1px solid var(--line)}
+.stages a{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding:16px 12px 16px 0;text-decoration:none;height:100%}
+.stages .n{grid-row:span 2;font:400 30px/1 var(--d);color:var(--olive);padding-top:2px}
+.stages b{font-size:17px;font-weight:700}
+.stages span{font-size:14px;color:var(--mute)}
+.stages a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--olive)}
+.stages .empty span{font-style:normal;opacity:.75}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:14px}
+.sec-h h2{font:400 28px/1.2 var(--d);margin:0}
+.sec-h span{color:var(--mute);font-size:15px}
+.posts{list-style:none;margin:4px 0 64px;padding:0}
+.posts li+li{border-top:1px solid var(--line)}
+.posts li{padding-block:22px}
 .entry{display:grid;grid-template-columns:1fr 104px;gap:18px;text-decoration:none;min-width:0}
-.entry .cat{font-size:14px;font-weight:600;color:var(--olive)}
-.entry h3{font-size:20px;line-height:1.45;font-weight:700;margin:2px 0 6px;text-wrap:balance}
-.entry:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--road)}
+.entry .meta{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.entry .cat{font-weight:600;color:var(--olive)}
+.entry h3{font-size:20px;line-height:1.45;font-weight:700;margin:4px 0 6px;text-wrap:balance}
+.entry:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--olive)}
 .entry p{margin:0;font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .entry img{width:104px;height:104px;object-fit:cover;border-radius:6px;display:block}
+.stages-wrap{margin-bottom:56px}
 /* article */
 article{padding-block:40px 64px}
 .post-head{max-width:68ch}
 .post-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}
-.post-meta .cat{color:var(--olive);font-weight:600}
+.post-meta .cat{color:var(--olive);font-weight:600;text-decoration:none}
+.post-meta .cat:hover{text-decoration:underline}
+.lead{max-width:40em;color:var(--mute);margin:0 0 28px}
 article h1{font:400 clamp(30px,6vw,46px)/1.25 var(--d);margin:14px 0 22px;text-wrap:balance}
-.lane{height:4px;margin:0 0 30px;background:repeating-linear-gradient(to right,var(--road) 0 26px,transparent 26px 42px);max-width:68ch}
+.lane{height:2px;margin:0 0 30px;background:var(--olive);max-width:68ch}
 .body{max-width:68ch}
 .body h2{font:400 28px/1.35 var(--d);color:var(--olive);margin:52px 0 14px;text-wrap:balance}
 .body h3{font-size:19px;font-weight:700;margin:30px 0 8px}
@@ -96,7 +106,7 @@ article h1{font:400 clamp(30px,6vw,46px)/1.25 var(--d);margin:14px 0 22px;text-w
 .body ul,.body ol{padding-left:22px;margin:0 0 20px}
 .body li{margin-bottom:6px}
 .body li::marker{color:var(--olive)}
-.body strong{font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--road) 45%,transparent) 62%)}
+.body strong{font-weight:700;color:var(--ink)}
 .body img{display:block;border-radius:8px;margin:6px 0 24px;width:100%}
 .body blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:3px solid var(--olive);color:var(--mute)}
 .body a{text-decoration-color:var(--olive);text-underline-offset:3px}
@@ -117,10 +127,6 @@ footer .wrap{padding-block:26px 44px;display:grid;gap:6px}
 footer b{font:400 20px/1 var(--d);color:var(--ink);font-weight:400}
 @media (max-width:600px){
  .hero{padding-block:40px 28px}
- .log::before{left:62px}
- .log li{grid-template-columns:48px 36px 1fr}
- .log time{font-size:20px}
- .log .dot{margin-left:13px}
  .entry{grid-template-columns:1fr 72px;gap:12px}
  .entry img{width:72px;height:72px}
  .entry h3{font-size:18px}
@@ -149,10 +155,21 @@ def page(title, desc, path, body, og_img='', jsonld=None, typ='website'):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>{CSS}</style>{ads}{ld}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="{esc(SITE)} 처음으로">{esc(CFG["logo"])}</a>
-<nav><a href="/">전체 글</a><a href="/about/">소개</a></nav></div></header>
+<nav><a href="/#latest-h">최근 글</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><b>{esc(CFG["logo"])}</b><span>현역 운전병이 공식 자료로 확인하고 쓰는 군생활 정보. 제도와 기준은 부대와 시기에 따라 다를 수 있으니 소속 부대에 꼭 확인하세요.</span><span>© {datetime.date.today().year} {esc(SITE)}</span></div></footer>
+<footer><div class="wrap"><b>{esc(CFG["logo"])}</b><span>현역 병사가 공식 자료로 확인하고 쓰는 군생활 정보. 제도와 기준은 부대와 시기에 따라 다를 수 있으니 소속 부대에 꼭 확인하세요.</span><span>© {datetime.date.today().year} {esc(SITE)}</span></div></footer>
 </body></html>'''
+
+STAGES = [
+    ('prep', '입대 준비', '신검, 입영 날짜, 연기, 준비물'),
+    ('training', '훈련소', '입소부터 수료까지'),
+    ('mos', '보직·병과', '보직 종류와 모집병 지원'),
+    ('life', '생활 꿀팁', '자대 생활과 규정'),
+    ('pay', '급여·혜택', '월급, 적금, 장병 혜택'),
+    ('leave', '휴가·외출', '휴가 종류와 외출·외박'),
+    ('discharge', '전역 준비', '전역 후 예비군과 진로'),
+]
+STAGE_SLUG = {name: slug for slug, name, _ in STAGES}
 
 def split_title(title):
     main, _, sub = title.partition(' | ')
@@ -181,7 +198,7 @@ def build():
         if ad_slot:
             hs = [m.start() for m in re.finditer(r'<h2>', body)]
             if len(hs) >= 2: body = body[:hs[1]] + ad_slot + body[hs[1]:]
-        art = f'''<article><header class="post-head"><div class="post-meta"><span class="cat">{esc(p["cat"])}</span><time datetime="{p["date"]}">{p["date"].replace("-", ".")}</time><span>{p["mins"]}분 읽기</span></div>
+        art = f'''<article><header class="post-head"><div class="post-meta"><a class="cat" href="/stage/{STAGE_SLUG.get(p["cat"], "life")}/">{esc(p["cat"])}</a><time datetime="{p["date"]}">{p["date"].replace("-", ".")}</time><span>{p["mins"]}분 읽기</span></div>
 <h1>{split_title(p["title"])[0]}{f'<span class="sub">{split_title(p["title"])[1]}</span>' if split_title(p["title"])[1] else ''}</h1></header><div class="lane" aria-hidden="true"></div><div class="body">{body}</div>
 <div class="tags">{"".join(f"<span>#{esc(t)}</span>" for t in p["tags"])}</div></article>'''
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'],
@@ -190,19 +207,32 @@ def build():
               **({"image": URL + p['cover']} if p['cover'] else {})}
         write(path + 'index.html', page(p['title'], p['desc'], path, art, p['cover'], ld, 'article'))
     def entry(p):
-        y, md = p["date"][:4], p["date"][5:].replace("-", ".")
         img = f'<img src="{p["cover"]}" alt="" loading="lazy" width="104" height="104">' if p["cover"] else ''
-        return (f'<li><time datetime="{p["date"]}">{md}<small>{y}</small></time><span class="dot" aria-hidden="true"></span>'
-                f'<a class="entry" href="/posts/{p["slug"]}/"><div><span class="cat">{esc(p["cat"])}</span><h3>{split_title(p["title"])[0]}{f'<span class="sub">{split_title(p["title"])[1]}</span>' if split_title(p["title"])[1] else ''}</h3><p>{esc(p["desc"])}</p></div>{img}</a></li>')
-    log = ''.join(entry(p) for p in posts)
-    hero = (f'<section class="hero"><h1>입대 전에 <span class="nb">궁금한 것,</span><br>여기서 한 번에</h1><p>입대 준비부터 보직, 월급과 혜택, 전역 준비까지. 군대에 대해 많이 묻는 것들을 하나씩 정리합니다.</p>'
-            f'<p class="who"><b>2025년 7월 입대한 현역 운전병</b>이 쓰고, 제도와 숫자는 공식 자료로 확인한 것만 적습니다. <a href="/about/">운영자 소개</a></p></section>')
-    log_html = f'<section aria-labelledby="log-h"><div class="log-h"><h2 id="log-h">운행일지</h2><span>글 {len(posts)}편</span></div><ol class="log" reversed>{log}</ol></section>'
-    write('/index.html', page(SITE, CFG['description'], '/', hero + log_html))
+        m, sub = split_title(p["title"])
+        return (f'<li><a class="entry" href="/posts/{p["slug"]}/"><div><span class="meta"><span class="cat">{esc(p["cat"])}</span>'
+                f'<time datetime="{p["date"]}">{p["date"].replace("-", ".")}</time></span><h3>{m}{f"<span class=sub>{sub}</span>" if sub else ""}</h3>'
+                f'<p>{esc(p["desc"])}</p></div>{img}</a></li>')
+    counts = {name: sum(1 for p in posts if p["cat"] == name) for _, name, _ in STAGES}
+    stage_items = ''.join(
+        f'<li class="{"" if counts[name] else "empty"}"><a href="/stage/{slug}/"><span class="n">{i:02d}</span><b>{esc(name)}</b>'
+        f'<span>{esc(note)} · {f"글 {counts[name]}편" if counts[name] else "준비 중"}</span></a></li>'
+        for i, (slug, name, note) in enumerate(STAGES, 1))
+    hero = (f'<section class="hero"><h1>군생활,<br><span class="nb">입대부터 전역까지</span></h1>'
+            f'<p>입대를 앞둔 사람과 가족이 가장 많이 묻는 것들을 복무 순서대로 정리합니다.</p>'
+            f'<p class="who"><b>현역 육군 병사</b>가 직접 겪은 내용에, 제도와 숫자는 공식 자료로 확인한 것만 더해 씁니다. <a href="/about/">운영자 소개</a></p></section>')
+    stages_html = f'<nav aria-label="복무 단계별 글"><ol class="stages">{stage_items}</ol></nav>'
+    latest = f'<section aria-labelledby="latest-h"><div class="sec-h"><h2 id="latest-h">최근 글</h2><span>전체 {len(posts)}편</span></div><ul class="posts">{"".join(entry(p) for p in posts)}</ul></section>'
+    write('/index.html', page(SITE, CFG['description'], '/', hero + stages_html + latest))
+    for i, (slug, name, note) in enumerate(STAGES, 1):
+        sp = [p for p in posts if p["cat"] == name]
+        items = "".join(entry(p) for p in sp) or '<li><p>이 단계의 글은 준비 중이에요. <a href="/">다른 단계 글 보기</a></p></li>'
+        html = (f'<article><header class="post-head"><div class="post-meta"><span>복무 단계 {i:02d}</span></div><h1>{esc(name)}</h1></header>'
+                f'<div class="lane" aria-hidden="true"></div><p class="lead">{esc(note)}에 관한 글을 모았습니다.</p><ul class="posts">{items}</ul></article>')
+        write(f'/stage/{slug}/index.html', page(f'{name} 정보 모음', f'{name}: {note}. 현역 병사가 공식 자료로 확인해 정리한 글 모음.', f'/stage/{slug}/', html))
     about = open(os.path.join(ROOT, 'src', 'about.md'), encoding='utf-8').read()
     write('/about/index.html', page('소개', CFG['description'], '/about/', f'<article><header class="post-head"><h1>소개</h1></header><div class="lane" aria-hidden="true"></div><div class="body">{markdown.markdown(about)}</div></article>'))
-    write('/404.html', page('페이지를 찾을 수 없어요', CFG['description'], '/404.html', '<article><header class="post-head"><h1>페이지를 찾을 수 없어요</h1></header><div class="lane" aria-hidden="true"></div><div class="body"><p>주소가 바뀌었거나 삭제된 글이에요. <a href="/">운행일지에서 다른 글 보기</a></p></div></article>'))
-    urls = [('/', posts[0]['date'] if posts else ''), ('/about/', '')] + [(f'/posts/{p["slug"]}/', p['date']) for p in posts]
+    write('/404.html', page('페이지를 찾을 수 없어요', CFG['description'], '/404.html', '<article><header class="post-head"><h1>페이지를 찾을 수 없어요</h1></header><div class="lane" aria-hidden="true"></div><div class="body"><p>주소가 바뀌었거나 삭제된 글이에요. <a href="/">처음으로 돌아가서 다른 글 보기</a></p></div></article>'))
+    urls = [('/', posts[0]['date'] if posts else ''), ('/about/', '')] + [(f'/stage/{s}/', '') for s, _, _ in STAGES] + [(f'/posts/{p["slug"]}/', p['date']) for p in posts]
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
           ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>' for u, d in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
