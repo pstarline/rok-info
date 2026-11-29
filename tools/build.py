@@ -139,6 +139,11 @@ def page(title, desc, path, body, og_img='', jsonld=None, typ='website'):
     ads = ''
     if CFG.get('adsense_client'):
         ads = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(CFG["adsense_client"])}" crossorigin="anonymous"></script>'
+    ga = ''
+    if CFG.get('ga_id'):
+        gid = esc(CFG['ga_id'])
+        ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+              f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{gid}');</script>")
     verify = ''.join(f'<meta name="{esc(k)}" content="{esc(v)}">' for k, v in CFG.get('verify', {}).items())
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''
     og = f'<meta property="og:image" content="{URL}{og_img}">' if og_img else ''
@@ -153,7 +158,7 @@ def page(title, desc, path, body, og_img='', jsonld=None, typ='website'):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<style>{CSS}</style>{ads}{ld}</head><body>
+{ga}<style>{CSS}</style>{ads}{ld}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="{esc(SITE)} 처음으로">{esc(CFG["logo"])}</a>
 <nav><a href="/#latest-h">최근 글</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">{body}</main>

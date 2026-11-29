@@ -10,6 +10,7 @@
 - `tools/cards/template.html` : 카드 이미지 템플릿 (#c1 커버 ~ #c5)
 - `tools/render_cards.js`, `tools/to_jpg.py` : 카드 렌더링 → JPG 변환
 - `site.json` : 사이트 설정. 애드센스 승인 후 `adsense_client`, `adsense_slot`, `adsense_pub`을 채우면 광고가 붙는다
+- 구글 애널리틱스: `site.json`의 `ga_id`(G-E203BEYX27)로 모든 페이지에 자동 삽입된다
 - `docs/` : 빌드 결과물. **직접 수정하지 말고 항상 build.py로 다시 생성**
 
 ## 매일 글 발행 절차
