@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK KR",sans-serif;background:#222}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;color:#fff;margin-bottom:20px}
+.bg{position:absolute;inset:0}
+.tag{position:absolute;left:70px;top:70px;background:#c9a227;color:#1d2419;padding:14px 30px;border-radius:14px;font-size:38px;font-weight:700;letter-spacing:-1px}
+.num{display:inline-block;background:#c9a227;color:#1e293b;width:84px;height:84px;border-radius:50%;text-align:center;line-height:84px;font-size:50px;font-weight:900;margin-right:22px;vertical-align:middle}
+.h{position:absolute;left:70px;top:70px;font-size:64px;font-weight:900;letter-spacing:-2px}
+.h span{vertical-align:middle}
+.list{position:absolute;left:70px;right:70px;top:230px}
+.item{background:rgba(255,255,255,.95);color:#1e293b;border-radius:28px;padding:30px 40px;margin-bottom:26px;display:flex;align-items:center;font-size:44px;font-weight:700;letter-spacing:-1px}
+.item .ic{font-size:60px;width:96px;flex:none}
+.item small{display:block;font-size:30px;font-weight:500;color:#475569;margin-top:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:90px;background:rgba(15,23,42,.85);font-size:30px;line-height:90px;text-align:center;color:#cbd5e1;letter-spacing:-.5px}
+</style></head><body>
+
+
+
+<div class="card" id="c1" style="background:linear-gradient(165deg,#3e4d30,#26301d)">
+<svg class="bg" viewBox="0 0 1080 1080">
+ <circle cx="850" cy="790" r="290" fill="#c9a227" opacity=".14"/>
+ <g transform="translate(660 500) rotate(-6)">
+  <rect x="0" y="20" width="280" height="380" rx="22" fill="#f3f1e7"/>
+  <rect x="90" y="0" width="100" height="44" rx="12" fill="#1d2419"/>
+  <rect x="40" y="80" width="200" height="16" rx="8" fill="#4b5d3a"/>
+  <g fill="none" stroke-linecap="round" stroke-width="12">
+   <path d="M44 150 l18 18 l30 -34" stroke="#4b5d3a"/>
+   <path d="M44 230 l18 18 l30 -34" stroke="#4b5d3a"/>
+   <path d="M44 310 l18 18 l30 -34" stroke="#c9a227"/>
+  </g>
+  <rect x="112" y="146" width="130" height="16" rx="8" fill="#d8d6c8"/>
+  <rect x="112" y="226" width="110" height="16" rx="8" fill="#d8d6c8"/>
+  <rect x="112" y="306" width="120" height="16" rx="8" fill="#d8d6c8"/>
+ </g>
+</svg>
+<div class="tag">ROKADVISER · 입대 준비</div>
+<div style="position:absolute;left:70px;top:190px;font-weight:900;letter-spacing:-3px;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.4)">
+ <div style="font-size:100px">병역판정검사</div>
+ <div style="font-size:100px"><span style="color:#e0bc4a">신체등급</span></div>
+ <div style="font-size:100px">총정리</div>
+</div>
+<div style="position:absolute;left:70px;top:590px;font-size:40px;font-weight:700;color:#e8e6da;line-height:1.5">1~7급 의미와 병역처분<br>검사 순서·준비물</div>
+<div style="position:absolute;left:70px;bottom:70px;font-size:30px;color:#c8cdb8">병무청 안내 기준으로 정리</div>
+</div>
+
+<div class="card" id="c2" style="background:linear-gradient(160deg,#3a4630,#232b1c)">
+<div class="h"><span class="num">1</span><span>등급별 병역처분</span></div>
+<div class="list" style="top:210px">
+ <div class="item" style="padding:22px 40px"><div class="ic">🪖</div><div>1~3급<small>현역병입영 대상</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">🏢</div><div>4급<small>보충역 (사회복무요원 등)</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">📋</div><div>5급 · 6급<small>전시근로역 · 병역면제</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">🔁</div><div>7급<small>치료 후 재신체검사</small></div></div>
+</div>
+</div>
+
+<div class="card" id="c3" style="background:linear-gradient(160deg,#2f3d44,#1c262b)">
+<div class="h"><span class="num">2</span><span>등급이 정해지는 방식</span></div>
+<div class="list">
+ <div class="item"><div class="ic">⬇️</div><div>가장 낮은 등급이 최종<small>항목 하나만 4급이어도 4급</small></div></div>
+ <div class="item"><div class="ic">🎓</div><div>학력 기준 폐지<small>2021년 2월 17일부터</small></div></div>
+ <div class="item"><div class="ic">📏</div><div>평발·시력·BMI 개정<small>2024년, 4급 기준이 더 엄격해짐</small></div></div>
+</div>
+<div class="foot">검사규칙의 질병·심신장애 평가 항목은 411개</div>
+</div>
+
+<div class="card" id="c4" style="background:linear-gradient(160deg,#4a3f2a,#2b2418)">
+<div class="h"><span class="num">3</span><span>검사 당일 순서</span></div>
+<div class="list">
+ <div class="item"><div class="ic">📝</div><div>등록 → 심리검사<small>문항이 많아 시간이 꽤 걸려요</small></div></div>
+ <div class="item"><div class="ic">🩺</div><div>방사선·임상병리·혈압<small>신장·체중, 시력은 맨눈으로</small></div></div>
+ <div class="item"><div class="ic">✅</div><div>과목별 검사 → 판정<small>적성분류 후 병역처분</small></div></div>
+</div>
+<div class="foot">병무청 안내 기준 약 4시간 소요</div>
+</div>
+
+<div class="card" id="c5" style="background:linear-gradient(160deg,#3e4d30,#1f2818)">
+<div class="h"><span class="num">4</span><span>준비물과 이의제기</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🪪</div><div>사진 붙은 신분증<small>자격증·면허증도 함께</small></div></div>
+ <div class="item"><div class="ic">📄</div><div>병무용진단서<small>질병이 있으면 지정 병원에서 미리</small></div></div>
+ <div class="item"><div class="ic">⚖️</div><div>이의제기 10일 이내<small>검사 당일 또는 처분일로부터</small></div></div>
+</div>
+<div class="foot">문의 병무민원상담소 1588-9090</div>
+</div>
+</body></html>
