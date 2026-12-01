@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK KR",sans-serif;background:#222}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;color:#fff;margin-bottom:20px}
+.bg{position:absolute;inset:0}
+.tag{position:absolute;left:70px;top:70px;background:#c9a227;color:#1d2419;padding:14px 30px;border-radius:14px;font-size:38px;font-weight:700;letter-spacing:-1px}
+.num{display:inline-block;background:#c9a227;color:#1e293b;width:84px;height:84px;border-radius:50%;text-align:center;line-height:84px;font-size:50px;font-weight:900;margin-right:22px;vertical-align:middle}
+.h{position:absolute;left:70px;top:70px;font-size:64px;font-weight:900;letter-spacing:-2px}
+.h span{vertical-align:middle}
+.list{position:absolute;left:70px;right:70px;top:230px}
+.item{background:rgba(255,255,255,.95);color:#1e293b;border-radius:28px;padding:30px 40px;margin-bottom:26px;display:flex;align-items:center;font-size:44px;font-weight:700;letter-spacing:-1px}
+.item .ic{font-size:60px;width:96px;flex:none}
+.item small{display:block;font-size:30px;font-weight:500;color:#475569;margin-top:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:90px;background:rgba(15,23,42,.85);font-size:30px;line-height:90px;text-align:center;color:#cbd5e1;letter-spacing:-.5px}
+</style></head><body>
+
+
+
+
+
+<div class="card" id="c1" style="background:linear-gradient(165deg,#3e4d30,#26301d)">
+<svg class="bg" viewBox="0 0 1080 1080">
+ <circle cx="850" cy="790" r="290" fill="#c9a227" opacity=".14"/>
+ <g transform="translate(650 560)">
+  <path d="M90 40 q0 -50 80 -50 q80 0 80 50" fill="none" stroke="#1d2419" stroke-width="22"/>
+  <rect x="0" y="40" width="340" height="300" rx="40" fill="#4b5d3a"/>
+  <rect x="0" y="40" width="340" height="300" rx="40" fill="none" stroke="#1d2419" stroke-width="6"/>
+  <rect x="60" y="150" width="220" height="140" rx="20" fill="#3a4a2c"/>
+  <rect x="140" y="130" width="60" height="40" rx="8" fill="#c9a227"/>
+  <path d="M0 120 h340" stroke="#1d2419" stroke-width="6"/>
+ </g>
+</svg>
+<div class="tag">ROKADVISER · 훈련소</div>
+<div style="position:absolute;left:70px;top:190px;font-weight:900;letter-spacing:-3px;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.4)">
+ <div style="font-size:104px">육군훈련소</div>
+ <div style="font-size:104px"><span style="color:#e0bc4a">준비물</span></div>
+ <div style="font-size:104px">총정리</div>
+</div>
+<div style="position:absolute;left:70px;top:590px;font-size:40px;font-weight:700;color:#e8e6da;line-height:1.5">필수 서류·반입 가능 물품<br>금지 물품·챙기면 편한 것</div>
+<div style="position:absolute;left:70px;bottom:70px;font-size:30px;color:#c8cdb8">훈련소 안내와 현역 경험 기준으로 정리</div>
+</div>
+
+<div class="card" id="c2" style="background:linear-gradient(160deg,#3a4630,#232b1c)">
+<div class="h"><span class="num">1</span><span>꼭 가져갈 것</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🪪</div><div>신분증<small>입영 필수 3종 중 하나</small></div></div>
+ <div class="item"><div class="ic">💳</div><div>나라사랑카드<small>PX 이용·봉급 수령</small></div></div>
+ <div class="item"><div class="ic">📨</div><div>입영통지서<small>자격증·면허증은 해당자만</small></div></div>
+</div>
+</div>
+
+<div class="card" id="c3" style="background:linear-gradient(160deg,#2f3d44,#1c262b)">
+<div class="h"><span class="num">2</span><span>가져가도 되는 것</span></div>
+<div class="list" style="top:210px">
+ <div class="item" style="padding:22px 40px"><div class="ic">⌚</div><div>손목시계<small>스마트워치는 제외</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">💊</div><div>의약품 · 여분 안경<small>약은 군의관 확인</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">🧴</div><div>세면용품·기초화장품<small>튜브·플라스틱 용기</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">📱</div><div>휴대폰 + 충전기<small>일체형 충전기가 안전</small></div></div>
+</div>
+</div>
+
+<div class="card" id="c4" style="background:linear-gradient(160deg,#4a3f2a,#2b2418)">
+<div class="h"><span class="num">3</span><span>가져가면 안 되는 것</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🎧</div><div>블루투스 이어폰<small>줄 이어폰은 가능했어요</small></div></div>
+ <div class="item"><div class="ic">🚭</div><div>담배·라이터<small>날붙이도 안 돼요</small></div></div>
+ <div class="item"><div class="ic">🔌</div><div>분리형 충전기<small>어댑터·선 분리형</small></div></div>
+</div>
+<div class="foot">반입 불가 물품은 집으로 반송돼요</div>
+</div>
+
+<div class="card" id="c5" style="background:linear-gradient(160deg,#3e4d30,#1f2818)">
+<div class="h"><span class="num">4</span><span>챙기면 편했던 것</span></div>
+<div class="list" style="top:210px">
+ <div class="item" style="padding:22px 40px"><div class="ic">👟</div><div>푹신한 깔창<small>미리 잘라 가기</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">☀️</div><div>스틱형 선크림<small>야외 훈련이 많아요</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">🧲</div><div>자석 카드지갑<small>철제 관물대에 붙이기</small></div></div>
+ <div class="item" style="padding:22px 40px"><div class="ic">✉️</div><div>우표<small>손편지 쓸 때 금방 떨어져요</small></div></div>
+</div>
+</div>
+</body></html>
