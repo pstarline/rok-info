@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK KR",sans-serif;background:#222}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;color:#fff;margin-bottom:20px}
+.bg{position:absolute;inset:0}
+.tag{position:absolute;left:70px;top:70px;background:#c9a227;color:#1d2419;padding:14px 30px;border-radius:14px;font-size:38px;font-weight:700;letter-spacing:-1px}
+.num{display:inline-block;background:#c9a227;color:#1e293b;width:84px;height:84px;border-radius:50%;text-align:center;line-height:84px;font-size:50px;font-weight:900;margin-right:22px;vertical-align:middle}
+.h{position:absolute;left:70px;top:70px;font-size:64px;font-weight:900;letter-spacing:-2px}
+.h span{vertical-align:middle}
+.list{position:absolute;left:70px;right:70px;top:230px}
+.item{background:rgba(255,255,255,.95);color:#1e293b;border-radius:28px;padding:30px 40px;margin-bottom:26px;display:flex;align-items:center;font-size:44px;font-weight:700;letter-spacing:-1px}
+.item .ic{font-size:60px;width:96px;flex:none}
+.item small{display:block;font-size:30px;font-weight:500;color:#475569;margin-top:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:90px;background:rgba(15,23,42,.85);font-size:30px;line-height:90px;text-align:center;color:#cbd5e1;letter-spacing:-.5px}
+</style></head><body>
+</style></head><body>
+
+<div class="card" id="c1" style="background:linear-gradient(165deg,#41502f,#252e1c)">
+<svg class="bg" viewBox="0 0 1080 1080">
+ <circle cx="840" cy="800" r="280" fill="#c9a227" opacity=".14"/>
+ <g transform="translate(660 520)">
+  <path d="M130 0 L260 50 L260 170 C260 260 200 320 130 350 C60 320 0 260 0 170 L0 50 Z" fill="#4b5d3a" stroke="#1d2419" stroke-width="8"/>
+  <path d="M75 175 L120 220 L195 130" fill="none" stroke="#e0bc4a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g transform="translate(600 820)">
+  <rect x="0" y="0" width="200" height="120" rx="14" fill="#f3f1e7"/>
+  <rect x="22" y="24" width="110" height="14" rx="7" fill="#4b5d3a"/>
+  <rect x="22" y="52" width="150" height="12" rx="6" fill="#9aa58a"/>
+  <rect x="22" y="76" width="130" height="12" rx="6" fill="#9aa58a"/>
+ </g>
+</svg>
+<div class="tag">ROKADVISER · 전역 준비</div>
+<div style="position:absolute;left:70px;top:190px;font-weight:900;letter-spacing:-3px;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.4)">
+ <div style="font-size:100px">군 <span style="color:#e0bc4a">운전경력</span></div>
+ <div style="font-size:100px">보험 인정</div>
+ <div style="font-size:100px">총정리</div>
+</div>
+<div style="position:absolute;left:70px;top:580px;font-size:40px;font-weight:700;color:#e8e6da;line-height:1.5">운전병 보험료 할인<br>병적증명서·과납 환급</div>
+<div style="position:absolute;left:70px;bottom:70px;font-size:30px;color:#c8cdb8">병무청·금융위원회 자료 기준</div>
+</div>
+
+<div class="card" id="c2" style="background:linear-gradient(160deg,#3a4630,#232b1c)">
+<div class="h"><span class="num">1</span><span>보험가입경력 요율</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🆕</div><div>최초~1년 미만 138.1%<small>처음 가입하면 높게 시작</small></div></div>
+ <div class="item"><div class="ic">📉</div><div>1년마다 낮아짐<small>115.3% → 110.3%</small></div></div>
+ <div class="item"><div class="ic">✅</div><div>3년 이상 100%<small>할인은 최대 3년까지</small></div></div>
+</div>
+<div class="foot">군 운전병 기간도 가입경력으로 인정 (금융위원회 2024)</div>
+</div>
+
+<div class="card" id="c3" style="background:linear-gradient(160deg,#2f3d44,#1c262b)">
+<div class="h"><span class="num">2</span><span>서류 없이 자동 반영</span></div>
+<div class="list">
+ <div class="item"><div class="ic">📄</div><div>2018.7 병적증명서에 기재<small>군 면허·차종·주행거리</small></div></div>
+ <div class="item"><div class="ic">🔗</div><div>2019.11 병무청·보험개발원 연계<small>개인정보 제공 동의만 하면 반영</small></div></div>
+ <div class="item"><div class="ic">🎖️</div><div>2014년 이후 운전병 전역자<small>육·해·공군, 해병대</small></div></div>
+</div>
+<div class="foot">가입할 때 군 운전경력 있다고 먼저 말하기</div>
+</div>
+
+<div class="card" id="c4" style="background:linear-gradient(160deg,#4a3f2a,#2b2418)">
+<div class="h"><span class="num">3</span><span>병적증명서 발급</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🏢</div><div>지방병무청 방문</div></div>
+ <div class="item"><div class="ic">💻</div><div>정부24 인터넷 신청<small>군 경력이 나오게 신청</small></div></div>
+ <div class="item"><div class="ic">📠</div><div>주민센터 등에서 FAX</div></div>
+</div>
+<div class="foot">보험료 할인과 취업 때 운전경력 확인에 활용</div>
+</div>
+
+<div class="card" id="c5" style="background:linear-gradient(160deg,#3e4d30,#1f2818)">
+<div class="h"><span class="num">4</span><span>이미 냈다면 과납 환급</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🔍</div><div>보험개발원 통합조회<small>과납보험료·휴면보험금 조회·신청</small></div></div>
+ <div class="item"><div class="ic">📊</div><div>환급 금액의 84.8%<small>군 운전병 경력 미반영 (2020~2022)</small></div></div>
+ <div class="item"><div class="ic">💰</div><div>약 74만 원 환급 사례<small>2021년 운전병 전역자</small></div></div>
+</div>
+</div>
+
+</body></html>
