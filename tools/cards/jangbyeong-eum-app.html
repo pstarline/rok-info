@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK KR",sans-serif;background:#222}
+.card{width:1080px;height:1080px;position:relative;overflow:hidden;color:#fff;margin-bottom:20px}
+.bg{position:absolute;inset:0}
+.tag{position:absolute;left:70px;top:70px;background:#c9a227;color:#1d2419;padding:14px 30px;border-radius:14px;font-size:38px;font-weight:700;letter-spacing:-1px}
+.num{display:inline-block;background:#c9a227;color:#1e293b;width:84px;height:84px;border-radius:50%;text-align:center;line-height:84px;font-size:50px;font-weight:900;margin-right:22px;vertical-align:middle}
+.h{position:absolute;left:70px;top:70px;font-size:64px;font-weight:900;letter-spacing:-2px}
+.h span{vertical-align:middle}
+.list{position:absolute;left:70px;right:70px;top:230px}
+.item{background:rgba(255,255,255,.95);color:#1e293b;border-radius:28px;padding:30px 40px;margin-bottom:26px;display:flex;align-items:center;font-size:44px;font-weight:700;letter-spacing:-1px}
+.item .ic{font-size:60px;width:96px;flex:none}
+.item small{display:block;font-size:30px;font-weight:500;color:#475569;margin-top:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:90px;background:rgba(15,23,42,.85);font-size:30px;line-height:90px;text-align:center;color:#cbd5e1;letter-spacing:-.5px}
+</style></head><body>
+</style></head><body>
+
+<div class="card" id="c1" style="background:linear-gradient(165deg,#3a4a2e,#1f2818)">
+<svg class="bg" viewBox="0 0 1080 1080">
+ <circle cx="830" cy="800" r="280" fill="#c9a227" opacity=".14"/>
+ <g stroke="#e0bc4a" stroke-width="6" opacity=".7">
+  <line x1="760" y1="640" x2="640" y2="560"/><line x1="760" y1="640" x2="900" y2="560"/>
+  <line x1="760" y1="640" x2="620" y2="760"/><line x1="760" y1="640" x2="920" y2="780"/>
+ </g>
+ <g transform="translate(680 560)">
+  <rect x="0" y="0" width="160" height="290" rx="28" fill="#1d2419" stroke="#f3f1e7" stroke-width="8"/>
+  <rect x="18" y="36" width="124" height="210" rx="8" fill="#f3f1e7"/>
+  <rect x="36" y="60" width="38" height="38" rx="8" fill="#4b5d3a"/><rect x="86" y="60" width="38" height="38" rx="8" fill="#c9a227"/>
+  <rect x="36" y="110" width="38" height="38" rx="8" fill="#c9a227"/><rect x="86" y="110" width="38" height="38" rx="8" fill="#4b5d3a"/>
+  <rect x="36" y="160" width="38" height="38" rx="8" fill="#4b5d3a"/><rect x="86" y="160" width="38" height="38" rx="8" fill="#c9a227"/>
+ </g>
+ <circle cx="640" cy="560" r="34" fill="#f3f1e7"/><text x="640" y="574" font-size="34" text-anchor="middle">📚</text>
+ <circle cx="900" cy="560" r="34" fill="#f3f1e7"/><text x="900" y="574" font-size="34" text-anchor="middle">🏨</text>
+ <circle cx="620" cy="770" r="34" fill="#f3f1e7"/><text x="620" y="784" font-size="34" text-anchor="middle">🪪</text>
+ <circle cx="930" cy="790" r="34" fill="#f3f1e7"/><text x="930" y="804" font-size="34" text-anchor="middle">🔔</text>
+</svg>
+<div class="tag">ROKADVISER · 생활 꿀팁</div>
+<div style="position:absolute;left:70px;top:190px;font-weight:900;letter-spacing:-3px;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.4)">
+ <div style="font-size:104px"><span style="color:#e0bc4a">장병e음</span> 앱</div>
+ <div style="font-size:104px">총정리</div>
+</div>
+<div style="position:absolute;left:70px;top:470px;font-size:40px;font-weight:700;color:#e8e6da;line-height:1.5">국방부 통합 플랫폼<br>기능·대상·AI 일정</div>
+<div style="position:absolute;left:70px;bottom:70px;font-size:30px;color:#c8cdb8">국방부 발표·보도 기준 (2026)</div>
+</div>
+
+<div class="card" id="c2" style="background:linear-gradient(160deg,#3a4630,#232b1c)">
+<div class="h"><span class="num">1</span><span>어떤 플랫폼인가</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🚀</div><div>2026년 2월 4일 정식 개시<small>첫 서비스 32개</small></div></div>
+ <div class="item"><div class="ic">🧩</div><div>흩어진 시스템 통합<small>입영·교육·복지·예비군</small></div></div>
+ <div class="item"><div class="ic">🔑</div><div>한 번 로그인(SSO)<small>연계 시스템 이어서 사용</small></div></div>
+</div>
+<div class="foot">2026.9 기준 가입 41.5만 명</div>
+</div>
+
+<div class="card" id="c3" style="background:linear-gradient(160deg,#2f3d44,#1c262b)">
+<div class="h"><span class="num">2</span><span>누가 쓸 수 있나</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🎒</div><div>입영 대기자<small>입대 전 미리 가입 추천</small></div></div>
+ <div class="item"><div class="ic">🪖</div><div>현역 장병·군무원<small>교육·알림·증명서</small></div></div>
+ <div class="item"><div class="ic">👨‍👩‍👦</div><div>장병 가족·예비군<small>복지시설 예약·훈련 신청</small></div></div>
+</div>
+<div class="foot">잠재 이용자 약 700만 명</div>
+</div>
+
+<div class="card" id="c4" style="background:linear-gradient(160deg,#4a3f2a,#2b2418)">
+<div class="h"><span class="num">3</span><span>지금 쓸 수 있는 기능</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🔔</div><div>인사 알리미<small>휴가 신청 결과 푸시 알림</small></div></div>
+ <div class="item"><div class="ic">🪪</div><div>전자지갑<small>모바일 신분증·전역증·휴가증</small></div></div>
+ <div class="item"><div class="ic">📚</div><div>교육·복지·증명서<small>e러닝, 시설 예약, 경력증명서</small></div></div>
+</div>
+<div class="foot">없는 기능은 소속 부대·기관 누리집으로</div>
+</div>
+
+<div class="card" id="c5" style="background:linear-gradient(160deg,#3e4d30,#1f2818)">
+<div class="h"><span class="num">4</span><span>2차 서비스와 AI 챗봇</span></div>
+<div class="list">
+ <div class="item"><div class="ic">🤖</div><div>AI 챗봇<small>근거 문서 붙여 답변</small></div></div>
+ <div class="item"><div class="ic">🗺️</div><div>AI 비서<small>진도율 조회·휴가 여행 추천</small></div></div>
+ <div class="item"><div class="ic">📅</div><div>10월 말 개시 계획 발표<small>전체 46개 서비스로 확대</small></div></div>
+</div>
+<div class="foot">안 보이면 앱 업데이트·공지 확인</div>
+</div>
+
+</body></html>
